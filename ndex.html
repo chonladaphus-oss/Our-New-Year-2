@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090e29">
+<title>Our New Year 2027 ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#090e29;
+ --navy2:#171d40;
+ --gold:#d9bd83;
+ --lightgold:#f6e6bc;
+ --ivory:#fff9ef;
+ --rose:#c99b9d;
+}
+
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ min-height:100vh;
+ min-height:100dvh;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 100%,#343054,transparent 60%),
+ linear-gradient(145deg,#080c25,#171b3e,#080c25);
+ color:var(--ivory);
+ font-family:'Noto Serif Thai',serif;
+}
+
+button,input {font-family:inherit}
+
+#stars {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+}
+
+.star {
+ position:absolute;
+ width:2px;height:2px;
+ background:#fff8d9;
+ border-radius:50%;
+ box-shadow:0 0 8px #fff;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+ to {opacity:.2;transform:scale(.5)}
+}
+
+#fireworks {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:5;
+}
+
+.scene {
+ display:none;
+ position:absolute;
+ inset:0;
+ padding:35px 22px 60px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ overflow-y:auto;
+ opacity:0;
+ z-index:2;
+}
+
+.scene.active {
+ display:flex;
+ animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+ to {opacity:1}
+}
+
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:11px;
+ margin-bottom:20px;
+}
+
+h1,h2,.english {
+ font-family:'Cormorant Garamond',serif;
+ font-weight:600;
+}
+
+h1 {
+ font-size:clamp(40px,10vw,70px);
+ line-height:1.1;
+ margin:10px 0;
+}
+
+h2 {
+ color:var(--lightgold);
+ font-size:clamp(32px,8vw,55px);
+ margin:5px 0 15px;
+}
+
+.gold {color:var(--gold)}
+
+.subtitle {
+ color:#dedbed;
+ font-size:14px;
+ line-height:2;
+ margin:15px 0;
+}
+
+.btn {
+ padding:14px 28px;
+ border:1px solid var(--gold);
+ border-radius:50px;
+ color:#17162c;
+ background:linear-gradient(120deg,#f7e8c1,#c9a66d);
+ font-size:14px;
+ cursor:pointer;
+ box-shadow:0 5px 25px #d9bd8330;
+ transition:.3s;
+}
+
+.btn:active {transform:scale(.95)}
+
+.main-btn {margin-top:25px}
+
+.countdown {
+ display:flex;
+ gap:9px;
+ justify-content:center;
+ margin:25px 0;
+}
+
+.time-box {
+ min-width:62px;
+ padding:12px 6px;
+ background:#ffffff0b;
+ border:1px solid #d9bd8366;
+ border-radius:12px;
+ backdrop-filter:blur(10px);
+}
+
+.time-box strong {
+ display:block;
+ font-size:23px;
+ color:var(--gold);
+}
+
+.time-box small {
+ font-size:9px;
+ letter-spacing:1px;
+ color:#ddd;
+}
+
+.ornament {
+ color:var(--gold);
+ font-size:25px;
+ letter-spacing:10px;
+ margin:10px;
+}
+
+.year {
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(90px,24vw,160px);
+ line-height:1;
+ color:var(--lightgold);
+ text-shadow:0 0 35px #d9bd83aa;
+}
+
+/* CARD */
+.card {
+ width:min(100%,390px);
+ padding:12px;
+ border-radius:5px;
+ background:linear-gradient(140deg,#f8e8c8,#b99a65,#f5e1b9);
+ box-shadow:0 15px 55px #0007;
+ color:#493b37;
+}
+
+.card-inner {
+ min-height:440px;
+ padding:25px 20px;
+ border:1px solid #fff9df;
+ display:flex;
+ align-items:center;
+ flex-direction:column;
+ justify-content:center;
+ background:linear-gradient(150deg,#fff9ed,#f2dfc2);
+}
+
+.card-heading {
+ font-family:'Cormorant Garamond',serif;
+ font-size:34px;
+ color:#987344;
+}
+
+.photo-frame {
+ width:100%;
+ height:190px;
+ margin:18px 0;
+ padding:5px;
+ background:linear-gradient(135deg,#c7a46d,#fff0c9,#b28c56);
+}
+
+.photo-frame img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ background:#e9dcc7;
+}
+
+.photo-placeholder {
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ color:#927c64;
+ font-size:13px;
+}
+
+.upload-label {
+ display:inline-block;
+ padding:9px 17px;
+ border:1px solid #b89a6b;
+ border-radius:30px;
+ color:#755c3e;
+ font-size:12px;
+ cursor:pointer;
+}
+
+.upload-label input {display:none}
+
+.card-text {
+ font-size:13px;
+ line-height:2;
+ color:#62504b;
+}
+
+.reveal {
+ display:none;
+ animation:fadeIn 1s forwards;
+}
+
+.card.open .reveal {display:block}
+.card.open .tap {display:none}
+
+.tap {
+ font-size:12px;
+ color:#987344;
+ margin-top:15px;
+ animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+ 50% {opacity:.5}
+}
+
+.music-box {
+ width:min(100%,370px);
+ padding:18px;
+ border:1px solid #d9bd8377;
+ border-radius:18px;
+ background:#ffffff0a;
+ backdrop-filter:blur(10px);
+}
+
+.music-box iframe {
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:10px;
+}
+
+.music-title {
+ font-family:'Cormorant Garamond',serif;
+ color:var(--gold);
+ font-size:23px;
+ margin-bottom:12px;
+}
+
+.footer {
+ position:fixed;
+ bottom:13px;
+ width:100%;
+ text-align:center;
+ color:#a9a8c2;
+ font-size:9px;
+ letter-spacing:3px;
+ z-index:4;
+}
+
+.heart {
+ position:fixed;
+ z-index:8;
+ pointer-events:none;
+ animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+ to {transform:translateY(-100vh) rotate(40deg);opacity:0}
+}
+
+@media(max-height:680px) {
+ .scene {padding-top:15px;padding-bottom:45px}
+ .card-inner {min-height:360px}
+ .photo-frame {height:140px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- PAGE 1 -->
+<section class="scene active" id="scene1">
+ <div class="eyebrow">A BEAUTIFUL YEAR TOGETHER</div>
+ <div class="ornament">✧ ♡ ✧</div>
+ <h1>One More Year<br><span class="gold">With You</span></h1>
+ <p class="subtitle">
+ อีกหนึ่งปีที่กำลังจะผ่านไป<br>
+ และอีกหนึ่งปีที่หนูอยากมีพี่อยู่ด้วยกัน
+ </p>
+
+ <div class="countdown">
+  <div class="time-box"><strong id="days">00</strong><small>DAYS</small></div>
+  <div class="time-box"><strong id="hours">00</strong><small>HOURS</small></div>
+  <div class="time-box"><strong id="minutes">00</strong><small>MINUTES</small></div>
+  <div class="time-box"><strong id="seconds">00</strong><small>SECONDS</small></div>
+ </div>
+
+ <button class="btn main-btn" onclick="go(2)">เริ่มต้นค่ำคืนของเรา ♡</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="scene" id="scene2">
+ <div class="eyebrow">WELCOME TO A NEW BEGINNING</div>
+ <div class="ornament">✧ ✧ ✧</div>
+ <h2>Happy New Year</h2>
+ <div class="year">2027</div>
+ <p class="subtitle">
+ ขอให้ปีนี้เต็มไปด้วยความสุข<br>
+ และเรื่องราวดี ๆ ของเราสองคน
+ </p>
+ <button class="btn main-btn" onclick="go(3)">มีบางอย่างอยากให้ดู 💌</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="scene" id="scene3">
+ <div class="eyebrow">A LETTER FROM MY HEART</div>
+ <h2>To My Favorite Person</h2>
+ <p class="subtitle">การ์ดใบนี้มีข้อความพิเศษสำหรับพี่</p>
+
+ <div class="card" id="card">
+  <div class="card-inner">
+   <div class="card-heading">Happy New Year</div>
+   <div class="ornament">✧ ♡ ✧</div>
+
+   <div class="photo-frame">
+    <img id="couplePhoto" alt="Our memory" style="display:none">
+    <div class="photo-placeholder" id="photoPlaceholder">
+     <span style="font-size:35px">♡</span>
+     Our favorite memory
+    </div>
+   </div>
+
+   <label class="upload-label">
+    เลือกรูปคู่ของเรา
+    <input type="file" accept="image/*" onchange="uploadPhoto(event)">
+   </label>
+
+   <div class="tap">แตะการ์ดเพื่ออ่านข้อความ ♡</div>
+
+   <div class="reveal">
+    <p class="card-text">
+     ถึงคนพิเศษของหนู♡
+     <br><br>
+     ขอบคุณที่เข้ามาเป็นส่วนหนึ่งในชีวิต
+     ขอบคุณทุกเสียงหัวเราะ ทุกช่วงเวลา
+     และทุกความทรงจำที่เราได้สร้างด้วยกัน
+     <br><br>
+     ขอให้ปี 2027 เป็นปีที่ใจดีกับพี่
+     ขอให้ทุกความฝันค่อย ๆ เป็นจริง
+     และขอให้เรายังมีรอยยิ้มให้กันเสมอ
+     <br><br>
+     ไม่รู้ว่าอนาคตจะมีเรื่องราวอะไรบ้าง
+     แต่หนูอยากให้มีพี่อยู่ในนั้นนะ
+     <br><br>
+     <span style="font-family:'Cormorant Garamond';font-size:30px;color:#a27c4b">
+      Forever & Always ♡
+     </span>
+    </p>
+   </div>
+  </div>
+ </div>
+
+ <button class="btn main-btn" onclick="openCard()">เปิดอ่านข้อความ ♡</button>
+ <button class="btn" style="margin-top:10px" onclick="go(4)">ไปหน้าสุดท้าย ✨</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="scene" id="scene4">
+ <div class="eyebrow">OUR NEW YEAR CELEBRATION</div>
+ <div class="ornament">✧ ✧ ✧</div>
+ <h2>Happy New Year</h2>
+ <div class="year" style="font-size:100px">2027</div>
+ <h1 style="font-size:55px;color:#f2dfb4">Prite ♡</h1>
+
+ <p class="subtitle">
+ Another year, another beautiful memory.<br>
+ And I still choose you.
+ </p>
+
+ <div class="music-box">
+  <div class="music-title">A Special Song For You</div>
+  <iframe
+   src="https://www.youtube-nocookie.com/embed/JUr5L16toTA?playsinline=1&rel=0"
+   title="Our special song"
+   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+   referrerpolicy="strict-origin-when-cross-origin"
+   allowfullscreen>
+  </iframe>
+  <p style="font-size:11px;color:#d9cba9">
+   ♡ A little song, with a lot of love ♡
+  </p>
+ </div>
+
+ <button class="btn main-btn" onclick="celebrate()">ส่งความรักให้เธอ 💗</button>
+ <button class="btn" style="margin-top:10px" onclick="go(1)">เริ่มต้นใหม่อีกครั้ง ↻</button>
+</section>
+
+<div class="footer">MADE WITH LOVE · OUR STORY 2027</div>
+
+<script>
+// Stars
+const starLayer=document.getElementById('stars');
+
+for(let i=0;i<130;i++){
+ const s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ const size=Math.random()*3+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.animationDelay=Math.random()*4+'s';
+ starLayer.appendChild(s);
+}
+
+// Navigation
+let page=1;
+
+function go(n){
+ document.querySelectorAll('.scene').forEach(el=>el.classList.remove('active'));
+ page=n;
+ document.getElementById('scene'+n).classList.add('active');
+ if(n===2 || n===4) celebrate();
+}
+
+// Countdown
+function updateCountdown(){
+ const target=new Date('2027-01-01T00:00:00+07:00').getTime();
+ const diff=Math.max(0,target-Date.now());
+
+ document.getElementById('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+ document.getElementById('hours').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// Photo upload preview
+let photoURL=null;
+
+function uploadPhoto(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/'))return;
+
+ if(photoURL)URL.revokeObjectURL(photoURL);
+ photoURL=URL.createObjectURL(file);
+
+ const img=document.getElementById('couplePhoto');
+ img.src=photoURL;
+ img.style.display='block';
+ document.getElementById('photoPlaceholder').style.display='none';
+}
+
+// Open card
+function openCard(){
+ document.getElementById('card').classList.add('open');
+ celebrate();
+}
+
+// Hearts
+function makeHearts(){
+ const icons=['♡','💗','✨','💖','💕','✧'];
+
+ for(let i=0;i<35;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=icons[Math.floor(Math.random()*icons.length)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.bottom='0';
+  h.style.fontSize=(18+Math.random()*22)+'px';
+  h.style.animationDuration=(3+Math.random()*4)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ }
+}
+
+// Fireworks
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let running=false;
+
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resize();
+window.addEventListener('resize',resize);
+
+function explode(x,y){
+ const colors=['#f8df9d','#ffffff','#d9bd83','#e8aebd','#b9c9ef'];
+
+ for(let i=0;i<75;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*5+1;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1,
+   color:colors[Math.floor(Math.random()*colors.length)],
+   size:Math.random()*2+1
+  });
+ }
+}
+
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.025;
+  p.life-=.012;
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+
+ if(particles.length){
+  requestAnimationFrame(draw);
+ }else{
+  running=false;
+ }
+}
+
+function fire(){
+ explode(innerWidth*(.2+Math.random()*.6),innerHeight*(.15+Math.random()*.4));
+ if(!running){
+  running=true;
+  draw();
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<5;i++){
+  setTimeout(fire,i*450);
+ }
+ makeHearts();
+}
+</script>
+</body>
+</html>
